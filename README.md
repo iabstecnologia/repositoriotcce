@@ -72,7 +72,7 @@ repositoriotcce/
 
 │   ├── apps/                 # Diretório para Apps modulares do Django
 
-│   │   ├── core/             # Páginas de navegação geral (Home, Sobre, Contato)
+│   │   ├── core/             # Páginas de navegação geral (Home, Sobre)
 
 │   │   ├── accounts/         # Modelo User Customizado (login por email) e autenticação
 

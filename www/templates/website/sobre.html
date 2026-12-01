@@ -1,0 +1,150 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Sobre - Repositório TCCEs{% endblock title %}
+
+{% block extra_css %}
+<style>
+    .text-justify {
+        text-align: justify;
+    }
+</style>
+{% endblock extra_css %}
+
+{% block hero_title %}
+    Sobre
+{% endblock hero_title %}
+
+{% block hero_content %}{% endblock hero_content %}
+
+{% block content %}
+
+<!-- Divider -->
+<div class="divider mt-1"></div>
+
+<!-- About and Technical Credits -->
+<div class="container position-relative z-1 py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <section aria-label="Apresentação do repositório"
+                class="bg-custom-light-gray rounded-4 px-lg-5 px-4 py-4 mb-4 shadow-sm">
+                <p class="text-custom-dark mb-0 text-justify">
+                    O Repositório foi idealizado no âmbito dos Termos de Compromisso de Compensação
+                    Espeleológica (TCCEs), celebrados entre o Instituto Chico Mendes de Conservação da
+                    Biodiversidade (ICMBio) e a Vale S.A., por iniciativa do Comitê Gestor. O Comitê é
+                    composto pelo Centro Nacional de Pesquisa e Conservação de Cavernas
+                    (ICMBio/Cecav), pela Vale S.A. e pelo Instituto Brasileiro de Desenvolvimento e
+                    Sustentabilidade (IABS), que atua como instituição gerenciadora dos recursos.
+                </p>
+            </section>
+
+            <section aria-labelledby="ficha-tecnica-title" class="bg-white rounded-4 p-sm-5 p-4 mb-4 shadow-sm">
+                <h2 id="ficha-tecnica-title" class="h4 text-custom-dark mb-4">Ficha técnica</h2>
+                <div class="row">
+                    <div class="col-md-12 mb-4">
+                        <p class="mb-1 text-decoration-underline">Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)</p>
+                        <p class="mb-1 text-decoration-underline">Diretoria de Pesquisa, Avaliação e Monitoramento da Biodiversidade</p>
+                        <p class="mb-1 text-decoration-underline">Centro Nacional de Pesquisa e Conservação de Cavernas (Cecav)</p>
+                        <p class="mb-1">Jocy Brandão Cruz - Coordenador do Cecav</p>
+                        <p class="mb-1 text-decoration-underline">Vale S.A.</p>
+                        <p class="mb-1">Mariane Ribeiro - Cargo</p>
+                        <p class="mb-0">Ramon Araújo - Cargo</p>
+                    </div>
+                    <div class="col-md-12">
+                        <p class="mb-1 text-decoration-underline">Instituto Brasileiro de Desenvolvimento e Sustentabilidade (IABS)</p>
+                        <p class="mb-1">Flávio Ramos - Coordenador Geral TCCEs</p>
+                        <p class="mb-1">Thaisa Vilar - Coordenadora Operacional</p>
+                        <p class="mb-1">João Pedro Peixoto Caldas - Gestor de Conteúdo</p>
+                        <p class="mb-1">João Pedro Alves Loiola - Desenvolvedor</p>
+                        <p class="mb-1">Pedro Henrique Soares Nascimento - Desenvolvedor</p>
+                        <p class="mb-0">Pedro Costa - UX/UI design</p>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="revisao-curadoria-title"
+                class="bg-custom-light-gray rounded-4 p-sm-5 p-4 mb-4 shadow-sm">
+                <h2 id="revisao-curadoria-title" class="h4 text-custom-dark mb-3">Revisão e curadoria</h2>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">Jocy Brandão Cruz (ICMBio/Cecav)</li>
+                    <li class="mb-2">Flávio Ramos (IABS)</li>
+                    <li class="mb-2">Thaísa Vilar (IABS)</li>
+                    <li class="mb-2">João Pedro Peixoto Caldas (IABS)</li>
+                    <li>Letícia Lima (IABS)</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Form Section -->
+<div class="container position-relative z-1 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Container Principal do formulário de contato -->
+            <div class="bg-custom-light-gray rounded-4 p-sm-5 p-4 shadow-sm">
+                <h2 id="contact-form-title" class="h4 text-custom-dark mb-3">Contato</h2>
+                <p class="text-muted mb-4">Entre em contato conosco preenchendo o formulário abaixo.</p>
+                <form action="seu-script-de-envio.php" method="POST">
+
+                    <div class="mb-3">
+                        <label for="nomeInput" class="form-label visually-hidden">Nome</label>
+                        <input type="text"
+                            class="form-control bg-white bg-opacity-60 border border-custom-green rounded-3 text-placeholder h-lg-60"
+                            id="nomeInput"
+                            name="nome"
+                            placeholder="Nome"
+                            required
+                            aria-label="Nome completo" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="emailInput" class="form-label visually-hidden">Email</label>
+                        <input type="email"
+                            class="form-control bg-white bg-opacity-60 border border-custom-green rounded-3 text-placeholder h-lg-60"
+                            id="emailInput"
+                            name="email"
+                            placeholder="Email"
+                            required
+                            aria-label="Endereço de email" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="telefoneInput" class="form-label visually-hidden">Telefone</label>
+                        <input type="tel"
+                            class="form-control bg-white bg-opacity-60 border border-custom-green rounded-3 text-placeholder h-lg-60"
+                            id="telefoneInput"
+                            name="telefone"
+                            placeholder="Telefone"
+                            aria-label="Número de telefone" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="mensagemTextarea" class="form-label visually-hidden">Mensagem</label>
+                        <textarea class="form-control bg-white bg-opacity-60 border border-custom-green rounded-3 text-placeholder"
+                                id="mensagemTextarea"
+                                name="mensagem"
+                                placeholder="Mensagem"
+                                rows="8"
+                                required
+                                aria-label="Corpo da mensagem"></textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit"
+                                class="btn bg-custom-green text-white rounded-3 px-5 py-1">
+                            ENVIAR
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block extra_js %}
+
+{% endblock extra_js %}
