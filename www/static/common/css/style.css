@@ -134,10 +134,15 @@ input, textarea, select {
 }
 
 .navbar-brand {
-    flex: 1 1 420px;
+    flex: 1 1 auto;
     max-width: none;
+    min-width: 0;
     row-gap: 0.25rem !important;
     padding: 0 !important;
+}
+
+.navbar-toggler {
+    flex-shrink: 0;
 }
 
 /* Filter Wrapper - Espaçamento Flexbox */
@@ -248,7 +253,8 @@ input, textarea, select {
     }
 
     .navbar-brand{
-        flex-direction: column;
+        flex-direction: row;
+        justify-content: flex-start;
         margin: 0;
         padding: 0 !important;
     }
