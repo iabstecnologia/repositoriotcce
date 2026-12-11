@@ -176,6 +176,43 @@ Static/Media Files: Em desenvolvimento (DEBUG=True), arquivos de mídia são ser
 
 I18n: Uso de gettext_lazy (_) em Models e Apps para internacionalização/tradução futura.
 
+## Testes Automatizados com PostgreSQL
+
+Use uma role exclusiva para testes, nunca a role usada pela aplicação. Em um PostgreSQL local ou serviço isolado de CI, crie a role uma vez:
+
+```bash
+sudo -A -u postgres psql -d postgres
+```
+
+No prompt do `psql`:
+
+```sql
+CREATE ROLE repositoriotcce_test LOGIN CREATEDB;
+\password repositoriotcce_test
+GRANT CONNECT ON DATABASE postgres TO repositoriotcce_test;
+```
+
+Configure a senha localmente em `~/.pgpass` (permissão `0600`), sem adicioná-la ao repositório:
+
+```text
+localhost:5432:postgres:repositoriotcce_test:<senha>
+```
+
+Depois de editar o arquivo, aplique a permissão necessária:
+
+```bash
+chmod 600 ~/.pgpass
+```
+
+Defina a URL de conexão para o banco administrativo `postgres` e execute os testes:
+
+```bash
+export TEST_DATABASE_URL='postgresql://repositoriotcce_test@localhost:5432/postgres'
+./scripts/test-postgresql.sh
+```
+
+O script exige essa URL, usa `settings_test.py` e executa os testes no banco temporário `test_repositoriotcce`, criado e removido pelo Django. Não use `--keepdb` no fluxo habitual, pois essa opção preserva o banco de testes.
+
 👥 Perfis de Usuário Implementados
 
 Administrador / Catalogador: Acesso total à interface administrativa para CRUD de documentos, metadados e gerenciamento de usuários.

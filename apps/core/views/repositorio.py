@@ -17,7 +17,7 @@ class RepositorioView(ListView):
     Lista todos os Registros (Documentos) e gerencia a pesquisa avançada e filtros.
     """
     model = Registro
-    template_name = 'website/repo_busca.html'
+    template_name = 'website/repositorio.html'
     context_object_name = 'registros'
     paginate_by = 10
 

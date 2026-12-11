@@ -15,13 +15,22 @@ Garante que a estrutura do PostgreSQL esteja alinhada com os modelos:
 python manage.py migrate
 ```
 
-### 2. Carga Inicial (Lookups)
+### 2. Coleta de arquivos estáticos
+Após atualizar o código e instalar as dependências, execute a coleta antes de iniciar ou reiniciar a aplicação:
+
+```bash
+.venv/bin/python manage.py collectstatic --noinput
+```
+
+O comando coleta os arquivos de `www/static/` (`STATICFILES_DIRS`) para `static/` (`STATIC_ROOT`). Em produção, o middleware WhiteNoise serve os arquivos coletados. Execute esta etapa a cada deploy que altere arquivos estáticos e confirme que terminou sem erros antes de publicar/reiniciar os processos da aplicação. O conteúdo gerado em `static/` não deve ser versionado.
+
+### 3. Carga Inicial (Lookups)
 Antes de rodar a importação dos registros, é obrigatório popular as tabelas de suporte (Projetos, Áreas, Status, etc.):
 ```bash
 psql -h <host> -U <user> -d <dbname> -f ./www/sql/carga_inicial.sql
 ```
 
-### 3. Sincronização de IDs (Crucial)
+### 4. Sincronização de IDs (Crucial)
 Como os dados iniciais são inseridos via SQL, é necessário resetar os contadores de ID do Django para evitar erros de chave duplicada:
 ```bash
 python manage.py sqlsequencereset apps.repositorio | python manage.py dbshell

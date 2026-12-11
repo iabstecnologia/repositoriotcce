@@ -1,9 +1,12 @@
+from datetime import date
+
 from django.test import TestCase
 from django.urls import reverse
 
 from apps.accounts.models.user import User
 from apps.core.repository_filters import filter_repository_queryset
 from apps.repositorio.models.repositorio import (
+    Autor,
     AreaTematica,
     Projeto,
     Registro,
@@ -12,6 +15,129 @@ from apps.repositorio.models.repositorio import (
     TipoDocumento,
     TipoPublicacao,
 )
+
+
+class AdvancedRepositoryFilterTest(TestCase):
+    def setUp(self):
+        user = User.objects.create_user(
+            email='advancedfilter@example.com',
+            password='secret123',
+        )
+        self.projeto = Projeto.objects.create(nome='Projeto avançado', ativo=True)
+        subprojeto = Subprojeto.objects.create(
+            projeto=self.projeto,
+            nome='Subprojeto avançado',
+            ativo=True,
+        )
+        area = AreaTematica.objects.create(nome='Ecologia', ativo=True)
+        status = Status.objects.create(nome='Publicado avançado', ativo=True)
+        tipo_documento = TipoDocumento.objects.create(
+            nome='Documento avançado',
+            ativo=True,
+        )
+        tipo_publicacao = TipoPublicacao.objects.create(nome='Revista avançada', ativo=True)
+        autor = Autor.objects.create(nome='Autora avançada', ativo=True)
+        self.registro = self._criar_registro(
+            user,
+            subprojeto,
+            area,
+            status,
+            tipo_documento,
+            tipo_publicacao,
+            'Registro correspondente',
+            date(2024, 1, 1),
+        )
+        self.registro.autores.add(autor)
+
+        outro_projeto = Projeto.objects.create(nome='Outro projeto', ativo=True)
+        outro_subprojeto = Subprojeto.objects.create(
+            projeto=outro_projeto,
+            nome='Outro subprojeto',
+            ativo=True,
+        )
+        outra_area = AreaTematica.objects.create(nome='Outra área', ativo=True)
+        outro_status = Status.objects.create(nome='Outro status', ativo=True)
+        outro_tipo_documento = TipoDocumento.objects.create(
+            nome='Outro documento',
+            ativo=True,
+        )
+        outro_tipo_publicacao = TipoPublicacao.objects.create(nome='Outro periódico', ativo=True)
+        outro_autor = Autor.objects.create(nome='Outro autor', ativo=True)
+        self.outro_registro = self._criar_registro(
+            user,
+            outro_subprojeto,
+            outra_area,
+            outro_status,
+            outro_tipo_documento,
+            outro_tipo_publicacao,
+            'Registro não correspondente',
+            date(2023, 1, 1),
+        )
+        self.outro_registro.autores.add(outro_autor)
+
+    @staticmethod
+    def _criar_registro(
+        user,
+        subprojeto,
+        area,
+        status,
+        tipo_documento,
+        tipo_publicacao,
+        titulo,
+        data_publicacao,
+    ):
+        return Registro.objects.create(
+            titulo=titulo,
+            subprojeto=subprojeto,
+            tipo_documento=tipo_documento,
+            area_tematica=area,
+            status=status,
+            tipo_publicacao=tipo_publicacao,
+            data_publicacao=data_publicacao,
+            usuario_criacao=user,
+            usuario_ultima_atualizacao=user,
+            link_externo='https://exemplo.test/registro',
+        )
+
+    def test_advanced_filter_form_keeps_other_fields_but_hides_subarea(self):
+        response = self.client.get(reverse('core:repositorio'))
+
+        self.assertEqual(response.status_code, 200)
+        for campo in (
+            'projeto',
+            'subprojeto',
+            'autor',
+            'tipo_documento',
+            'area_tematica',
+            'status',
+            'ano',
+            'ordenar_por',
+        ):
+            with self.subTest(campo=campo):
+                self.assertContains(response, f'name="{campo}"')
+        self.assertNotContains(response, 'id="id_subarea_tematica"')
+
+    def test_advanced_filters_return_only_matching_records(self):
+        filtros = {
+            'projeto': self.projeto.pk,
+            'subprojeto': self.registro.subprojeto_id,
+            'autor': self.registro.autores.get().pk,
+            'tipo_documento': self.registro.tipo_documento_id,
+            'area_tematica': self.registro.area_tematica_id,
+            'status': self.registro.status_id,
+            'ano': '2024',
+        }
+
+        for campo, valor in filtros.items():
+            with self.subTest(campo=campo):
+                response = self.client.get(reverse('core:repositorio'), {campo: valor})
+
+                self.assertEqual(response.status_code, 200)
+                self.assertQuerySetEqual(
+                    response.context['registros'],
+                    [self.registro],
+                    transform=lambda registro: registro,
+                )
 
 
 class PublicacoesCientificasCategoryTest(TestCase):
