@@ -64,6 +64,7 @@ class RepositorioFilterForm(forms.Form):
     area_tematica = forms.ModelChoiceField(
         queryset=AreaTematica.objects.none(),
         required=False,
+        label="Área temática",
         empty_label="Área Temática (Todas)",
         widget=forms.Select(attrs={'class': 'form-select'})
     )
